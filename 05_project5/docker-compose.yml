@@ -1,0 +1,26 @@
+services:
+  flaskapp_main:
+    build: ./flaskapp_main/
+    ports:
+      - "5000:5000" 
+    networks:
+      - netx
+
+  flaskapp_net:
+    build: ./flaskapp_net/
+    ports:
+      - "6000:5000"  
+    environment:
+      - HOST_CONTAINER_NAME=05_project5-flaskapp_main-1
+    networks:
+      - netx
+    volumes:
+      - flaskapp_vol:/app/mydir
+
+networks:
+  netx:
+    driver: bridge
+
+volumes:
+  flaskapp_vol:
+    driver: local

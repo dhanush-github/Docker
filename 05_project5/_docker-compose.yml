@@ -1,0 +1,20 @@
+services:
+  flaskapp_main:
+    image: flaskapp_main_image
+    ports:
+      - "5000:5000" 
+    networks:
+      - netx
+
+  flaskapp_net:
+    image: flaskapp_net_image
+    ports:
+      - "6000:5000"  
+    environment:
+      - HOST_CONTAINER_NAME=05_project5-flaskapp_main-1
+    networks:
+      - netx
+
+networks:
+  netx:
+    driver: bridge
